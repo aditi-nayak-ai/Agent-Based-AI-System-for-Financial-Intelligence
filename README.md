@@ -461,7 +461,7 @@ python -m pytest
 
 The warnings were deprecation warnings from dependencies and did not cause test failures.
 ### Test Execution Evidence
-![Pytest results] <img width="1920" height="1080" alt="Screenshot (464)" src="https://github.com/user-attachments/assets/7a64edab-30b5-40b0-a1e8-de3cc8e66ec8" />
+Pytest results  <img width="1920" height="1080" alt="Screenshot (464)" src="https://github.com/user-attachments/assets/7a64edab-30b5-40b0-a1e8-de3cc8e66ec8" />
 
 ### Test Modules
 
