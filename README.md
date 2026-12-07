@@ -1,204 +1,275 @@
-# 🧠 Enterprise Agent-Based Financial Intelligence System
- 
-A production-architecture multi-agent AI system for financial risk analysis, compliance monitoring, and decision support — built with secure MCP tool orchestration, real-time market data, and audit-grade logging.
- 
-**Live Demo:** [agent-based-ai-system-for-financial.onrender.com](https://agent-based-ai-system-for-financial.onrender.com/dashboard) · **[View Source](https://github.com/aadiiiitii001/Agent-Based-AI-System-for-Financial-Intelligence)**
- 
----
- 
-## Why This Architecture
- 
-Most AI demos call a single API and return a result. This system is designed around a core enterprise constraint: **in regulated environments, every AI decision must be traceable, governed, and explainable.**
- 
-Three design decisions reflect this:
- 
-**1. No agent touches tools directly.**
-Every tool call — market data fetch, risk calculation, compliance lookup — routes through a central MCP Server that validates, logs, and controls access. An agent cannot bypass this layer.
- 
-**2. Every execution is audit-logged.**
-Agent name, tool name, payload, and timestamp are persisted to the database on every request. The audit table is queryable — you can reconstruct exactly what the system did and why for any past decision.
- 
-**3. Risk scores are intentionally explainable.**
-The volatility-based scoring (0.20 → 0.88 mapped to intraday % change bands) was chosen over a black-box ML model so a compliance officer can trace a score to a specific market movement without ML expertise. The architecture supports swapping in a trained model without changing any other layer.
- 
----
- 
-## System Architecture
- 
-```
-User Query → JWT Auth → Orchestrator → MCP Server → Agents → Structured Report
-                                            ↓
-                                       Audit Log (DB)
-```
- 
-| Agent | Responsibility |
+# Agent-Based AI System for Financial Intelligence
+
+An agent-based financial intelligence backend built with Python and FastAPI. Specialized agents analyze market data, assess price-movement risk, and check rule-based compliance conditions. All tool calls pass through a centralized gateway that validates inputs, enforces agent permissions, and records execution logs.
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Tests](https://img.shields.io/badge/pytest-40%20passed-brightgreen)
+![Hosted on Render](https://img.shields.io/badge/Hosted%20on-Render-46E3B7)
+![License](https://img.shields.io/badge/License-%5BPLACEHOLDER%5D-lightgrey)
+
+**[Live Dashboard](https://agent-based-ai-system-for-financial.onrender.com/dashboard)** · **[Swagger API Docs](https://agent-based-ai-system-for-financial.onrender.com/docs)** · **[Live API](https://agent-based-ai-system-for-financial.onrender.com)**
+
+> The demo runs on a hosted service and is rate-limited to a few requests per minute. If it has been idle, the first request may be slow.
+
+## Table of Contents
+
+- [Tool Gateway](#tool-gateway)
+- [Architecture](#architecture)
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Risk Scoring](#risk-scoring)
+- [Usage](#usage)
+- [Performance Benchmarks](#performance-benchmarks)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
+- [Testing](#testing)
+- [Project Structure](#project-structure)
+- [Limitations](#limitations)
+- [Future Improvements](#future-improvements)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Tool Gateway
+
+The central design decision: **agents never call tools directly.** Every tool call goes through the gateway, which provides three controls.
+
+| Control | What it does |
 |---|---|
-| **Orchestrator** | Parses query intent, sanitizes input, routes to relevant agents, aggregates results |
-| **Risk Agent** | Fetches live price data, calculates volatility-based risk score, returns explainable assessment |
-| **Compliance Agent** | Entity extraction, regulatory flag lookup, MCP-governed audit trail |
-| **MCP Server** | Centralized tool registry — enforces access control, validates schemas, persists audit entries |
- 
----
- 
-## Project Structure
- 
+| Input validation | Tools are registered with schemas, and inputs are validated before execution |
+| Agent authorization | Each agent can only use the tools it has been granted |
+| Audit logging | Each tool execution is recorded for traceability (agent, tool, payload, timestamp) |
+
+Why it matters: tool access is controlled in one place, so agent behavior is reviewable and a misbehaving agent cannot reach data sources it was not granted.
+
+- Unauthorized tool call behavior: [PLACEHOLDER: what the gateway returns/raises when an agent calls a tool it is not allowed to use]
+- Test covering unauthorized access: [PLACEHOLDER: test file and name]
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Client] --> B[FastAPI]
+    B --> C[Orchestrator]
+
+    C --> D[Market Agent]
+    C --> E[Risk Agent]
+    C --> F[Compliance Agent]
+
+    D <--> G[Tool Gateway]
+    E <--> G
+    F <--> G
+
+    G --> H[Market Data Providers]
+    G --> I[Input Validation]
+    G --> J[Agent Authorization]
+    G --> K[Audit Logging]
+
+    C --> L[Structured Analysis Response]
+    L --> B
+    B --> A
 ```
-finance-agent-ai/
-├── agents/
-│   ├── orchestrator.py       # Query routing + input sanitization
-│   ├── risk_agent.py         # Live market data + risk scoring
-│   ├── compliance_agent.py   # Regulatory flag detection
-│   └── market_agent.py       # Price + trend data fetching
-├── api/
-│   ├── main.py               # FastAPI app + CORS + auth routes
-│   ├── routes.py             # Protected /analyze endpoint
-│   ├── auth.py               # JWT token creation + verification
-│   └── deps.py               # Auth dependency injection
-├── mcp_server/
-│   ├── server.py             # Tool registry + call_tool() gateway
-│   ├── tools.py              # Tool implementations (market, risk, compliance)
-│   ├── audit.py              # DB audit log writer
-│   └── schemas.py            # Pydantic request/response schemas
-├── db/
-│   ├── models.py             # AuditLog SQLAlchemy model
-│   ├── database.py           # Engine + session factory
-│   └── init_db.py            # DB initializer
-├── utils/
-│   ├── security.py           # Input sanitization
-│   ├── text_extractor.py     # Keyword extraction for compliance
-│   └── logger.py             # Structured logging
-├── tests/
-│   ├── test_orchestrator.py  # Mocked orchestrator tests
-│   └── test_risk_agent.py    # Mocked risk agent tests
-├── docker/
-│   ├── Dockerfile
-│   └── docker-compose.yml
-├── static/
-│   └── index.html            # Live dashboard UI
-├── requirements.txt
-├── Procfile                  # Render deployment config
-└── README.md
-```
- 
----
- 
+
+Agents request tools through the gateway and receive results back through it. The orchestrator combines the agents' outputs into one structured response.
+
+## Key Features
+
+- **Orchestrator plus three agents:** Market, Risk and Compliance, each with one responsibility
+- **Central Tool Gateway:** schema validation, per-agent permissions and audit logging
+- **Market data:** Alpha Vantage and Yahoo Finance
+- **Rule-based risk scoring:** transparent thresholds, plus annualized historical volatility
+- **Rule-based compliance flags:** predefined conditions only
+- **Caching and rate limiting** on the public demo endpoint
+- **REST API** with auto-generated OpenAPI documentation, and a small live dashboard
+
+| Component | Responsibility |
+|---|---|
+| Orchestrator | Coordinates the analysis workflow and combines results |
+| Market Agent | Retrieves and processes market information |
+| Risk Agent | Calculates rule-based price-movement risk |
+| Compliance Agent | Checks defined compliance conditions |
+| Tool Gateway | Validates, authorizes and logs tool calls |
+| Cache | Avoids repeating identical requests when cached data is available |
+
 ## Tech Stack
- 
-| Layer | Technology |
+
+- **Language / framework:** Python, FastAPI, Pydantic
+- **Market data:** Alpha Vantage, Yahoo Finance (`yfinance`)
+- **Testing:** pytest
+- **Deployment:** Render
+- **Benchmarking:** PowerShell, `System.Diagnostics.Stopwatch`
+- Other (JWT auth, SQLAlchemy audit storage, Docker): [PLACEHOLDER: confirm each is used in the code before listing]
+
+## Risk Scoring
+
+Scores come from transparent thresholds on the absolute daily price change, so any score can be traced to its input. This is not a machine-learning prediction.
+
+| Absolute daily change | Risk score |
 |---|---|
-| API | FastAPI, JWT Auth, OAuth2PasswordBearer |
-| Agents | Python 3.11, custom multi-agent orchestration |
-| Governance | MCP Server, SQLAlchemy audit logging |
-| Market Data | AlphaVantage (US stocks), Yahoo Finance (Indian stocks) |
-| Database | SQLite (PostgreSQL-ready via DATABASE_URL env var) |
-| DevOps | Docker, Docker Compose, Render (live) |
-| Testing | Pytest, unittest.mock — no live API calls in CI |
- 
----
- 
-## Security Design
- 
-- **Credentials from environment variables** — never hardcoded; startup warning emitted if defaults detected
-- **CORS restricted** to known origins via `ALLOWED_ORIGINS` env var
-- **Input sanitized** before reaching any agent — strips SQL injection and prompt injection characters (`;`, `--`, `/*`, `<`, `>`, null bytes)
-- **JWT tokens** expire after 60 minutes
-- **MCP access control** — agents declare tool calls via `call_tool()`, direct data source access is not possible
----
- 
-## Run Locally
- 
+| Below 1% | 0.20 |
+| 1% to below 2% | 0.35 |
+| 2% to below 4% | 0.55 |
+| 4% to below 6% | 0.72 |
+| 6% or above | 0.88 |
+
+Historical volatility is calculated separately from daily closing-price returns and annualized with the square root of 252 trading days.
+
+## Usage
+
+### Try the live demo
+
+![Live dashboard showing a Tesla risk analysis](docs/dashboard-analysis.png)
+
+### Call the API
+
+`POST /demo/analyze` is public and rate-limited (no login). Protected endpoints require JWT authentication: [PLACEHOLDER: list protected endpoints and how to obtain a token].
+
 ```bash
-git clone https://github.com/aadiiiitii001/Agent-Based-AI-System-for-Financial-Intelligence.git
+curl -X POST https://agent-based-ai-system-for-financial.onrender.com/demo/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query":"Analyze Tesla stock risk"}'
+```
+
+```powershell
+$body = '{"query":"Analyze Tesla stock risk"}'
+Invoke-RestMethod `
+    -Uri "https://agent-based-ai-system-for-financial.onrender.com/demo/analyze" `
+    -Method POST -ContentType "application/json" -Body $body
+```
+
+Abridged response (structure from a live run; values vary with the market):
+
+```json
+{
+  "user": "demo",
+  "cached": false,
+  "result": {
+    "summary": "Automated financial intelligence report",
+    "details": {
+      "market": { "price": 410.65, "trend": "Bearish", "change_percent": -3.32, "day_high": 424.57, "day_low": 408.35 },
+      "risk": { "risk_score": 0.55, "assessment": "Moderate risk – monitor for fluctuations" },
+      "compliance": { "...": "[PLACEHOLDER: paste real compliance block]" }
+    }
+  }
+}
+```
+
+Replace the compliance block with a real response before publishing.
+
+**Supported assets (25):** Tesla, Apple, NVDA, Microsoft, Amazon, Google, Meta, Netflix, Bitcoin; TCS, Infosys, Wipro, Reliance, HDFC, ICICI, HCL, Zomato, SBI, Adani, Maruti, Kotak, Bajaj, ONGC, Sun Pharma, Tech Mahindra. Queries for other companies are not supported. [PLACEHOLDER: confirm every asset resolves in the backend]
+
+## Performance Benchmarks
+
+Measured against the deployed API with sequential PowerShell scripts, run from a client machine over the internet. The cached and uncached runs measure different things and are not a controlled comparison.
+
+### Cached benchmark: 100 repeated sequential requests
+
+| Metric | Result |
+|---|---|
+| Successful requests | 100 / 100 |
+| Success rate | 100% |
+| Median latency | 300.53 ms |
+| Average latency | 423.97 ms |
+| P95 latency | 868.84 ms |
+| Cache hit rate | 99% |
+
+![Cached benchmark output](docs/cached-benchmark.png)
+
+### Uncached benchmark: 8 distinct sequential queries
+
+| Metric | Result |
+|---|---|
+| Fresh successful responses | 6 / 8 |
+| HTTP 429 responses | 2 |
+| Cache hits | 0 |
+| Median latency | 716.32 ms |
+| Average latency | 721.66 ms |
+| P95 latency | 816.37 ms |
+
+![Uncached benchmark output](docs/uncached-benchmark.png)
+
+The two HTTP 429 responses came from the demo's own per-minute rate limit. These small sequential samples show observed latency, cache behavior and request outcomes. They are not a concurrent load test and do not show maximum throughput.
+
+## Getting Started
+
+### Prerequisites
+
+- Python [PLACEHOLDER: confirm version; Render currently builds with 3.13.4]
+- An Alpha Vantage API key (free tier works; Yahoo Finance needs no key)
+- Docker (optional): [PLACEHOLDER: only if a Dockerfile is in the repo]
+
+### Installation
+
+```bash
+git clone https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence.git
 cd Agent-Based-AI-System-for-Financial-Intelligence
-```
- 
-Create a `.env` file:
- 
-```env
-ALPHAVANTAGE_API_KEY=your_key_here
-SECRET_KEY=sqlite:///./finance_ai.db
-ADMIN_USERNAME=your_username
-ADMIN_PASSWORD=your_password
-ALLOWED_ORIGINS=http://localhost:8000
-DATABASE_URL=sqlite:///./finance_ai.db
-```
- 
-Install and run:
- 
-```bash
+
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-python db/init_db.py
+
+cp .env.example .env            # then add your keys ([PLACEHOLDER: add .env.example to the repo])
 uvicorn api.main:app --reload
 ```
- 
-API available at: `http://localhost:8000`
-Swagger docs at: `http://localhost:8000/docs`
- 
-**Run with Docker:**
- 
-```bash
-docker-compose up --build
-```
- 
-**Run tests** (fully mocked — no API key required):
- 
+
+Open `http://127.0.0.1:8000/docs` for the API docs.
+
+## Configuration
+
+Set these in a `.env` file. Never commit real keys.
+
+| Variable | Description | Default |
+|---|---|---|
+| [PLACEHOLDER: Alpha Vantage key variable] | Alpha Vantage API key for US market data | none |
+| [PLACEHOLDER: JWT secret variable] | Secret used to sign JWT tokens | none |
+| `ALLOWED_ORIGINS` | Allowed CORS origins | [PLACEHOLDER] |
+| `DATABASE_URL` | Database connection string | [PLACEHOLDER] |
+
+## Testing
+
 ```bash
 pytest
 ```
- 
----
- 
-## Example Use Cases
- 
-| Query | Agents Triggered | Output |
-|---|---|---|
-| `Analyze Tesla stock risk` | Market + Risk | Live price, risk score, volatility band |
-| `NVDA compliance check` | Compliance | Regulatory flags, audit log entry |
-| `Reliance stock risk` | Market + Risk | NSE live data, INR price, risk assessment |
-| `Tesla regulatory compliance` | Compliance | SEC/regulatory flags, MCP audit trail |
- 
----
- 
-## Supported Stocks
- 
-**🇺🇸 US Markets (AlphaVantage)**
-Tesla · Apple · NVDA · Microsoft · Amazon · Google · Meta · Netflix · Bitcoin
- 
-**🇮🇳 Indian Markets (Yahoo Finance — NSE/BSE)**
-TCS · Infosys · Wipro · Reliance · HDFC · ICICI · HCL · Zomato · SBI · Adani · Maruti · Kotak · Bajaj · ONGC · Sun Pharma · Tech Mahindra
- 
----
- 
-## Known Constraints & Production Roadmap
- 
-| Current Implementation | Production Equivalent |
-|---|---|
-| AlphaVantage free tier (25 req/day) | Paid data feed + Redis caching layer |
-| SQLite | PostgreSQL with connection pooling |
-| Single admin user | RBAC with user table and role management |
-| Rule-based risk scoring | ML model trained on historical volatility (GARCH/LSTM) |
-| Manual Render deployment | CI/CD pipeline with GitHub Actions |
-| In-memory compliance rules | RAG pipeline over regulatory PDF documents |
- 
----
- 
-## Screenshots
- 
-**Live Risk Analysis — Reliance (NSE)**
- 
-![Reliance Risk](https://github.com/user-attachments/assets/358e3b00-86d4-4d18-92d7-243a85e8e081)
- 
-**Compliance Analysis — NVDA**
- 
-![NVDA Compliance](https://github.com/user-attachments/assets/26ea806b-9d30-41c2-8750-48550df164cf)
- 
----
- 
-## Author
- 
-**Aditi Nayak** — Software Engineer · AI & Backend Systems
- 
-Focused on secure, explainable AI for enterprise environments.
- 
-[GitHub](https://github.com/aadiiiitii001) · [Live Demo](https://agent-based-ai-system-for-financial.onrender.com/dashboard)
- 
+
+Last recorded result: **40 passed, 2 warnings**. Re-run `pytest` before each release and update this line with the date.
+
+Key areas covered: [PLACEHOLDER: list the important tests, for example gateway permission checks, risk calculation, error handling].
+
+## Project Structure
+
+```text
+.
+├── api/
+│   └── main.py            # FastAPI entry point (uvicorn api.main:app)
+├── [PLACEHOLDER]          # agents, gateway, services, tests
+├── docs/                  # README screenshots
+├── requirements.txt
+└── README.md
+```
+
+## Limitations
+
+- Market data depends on external providers and their rate limits.
+- Risk scores use predefined rules, not a trained predictive model.
+- Compliance checks cover defined conditions, not all financial regulations.
+- Benchmarks are sequential and not a concurrent stress test.
+- This is a demonstration project, not financial advice or a trading platform.
+
+## Future Improvements
+
+- Concurrent load testing
+- More robust provider fallback handling
+- Expanded gateway authorization tests
+- Improved market-data caching and monitoring
+
+## Contributing
+
+1. Fork the repository and create a branch: `git checkout -b feature/your-change`
+2. Make your changes and add or update tests
+3. Run `pytest` and confirm it passes
+4. Open a pull request describing the change
+
+
+*For educational and technical demonstration purposes only. This project does not provide investment advice or guarantee financial outcomes.*
+
+**Author:** Aditi Nayak · [GitHub](https://github.com/aditi-nayak-ai) · [Portfolio]([PLACEHOLDER])
