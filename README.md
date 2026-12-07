@@ -184,7 +184,7 @@ Historical volatility is calculated separately using daily closing-price returns
 
 ### Live Dashboard
 
-![Live financial analysis dashboard showing Tesla market data and risk score](docs/dashboard-analysis.png)
+<img width="1920" height="932" alt="Screenshot (459)" src="https://github.com/user-attachments/assets/def85570-ceff-45eb-bb36-a005072e1a99" />
 
 ### Public Demo Request
 
@@ -305,7 +305,7 @@ Cached and uncached requests were measured separately. These are observed measur
 | Average latency | 423.97 ms |
 | P95 latency | 868.84 ms |
 
-![Cached API benchmark output](docs/cached-benchmark.png)
+![Cached API benchmark output](https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4)
 
 ### Uncached Benchmark: 8 Distinct Sequential Queries
 
@@ -321,7 +321,7 @@ Cached and uncached requests were measured separately. These are observed measur
 | Average latency | 721.66 ms |
 | P95 latency | 816.37 ms |
 
-![Uncached API benchmark output](docs/uncached-benchmark.png)
+![Uncached API benchmark output](https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87)
 
 The two HTTP 429 responses resulted from the demo's rate limit.
 
