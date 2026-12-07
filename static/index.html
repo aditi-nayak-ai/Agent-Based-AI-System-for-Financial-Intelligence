@@ -3,27 +3,24 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>FinAgent AI – Enterprise Financial Intelligence</title>
+<title>FinAgent AI – Multi-Agent Financial Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#060b14;color:#e2e8f0;min-height:100vh}
 a{color:#38bdf8;text-decoration:none}
-
-/* ── TOP NAV ── */
 nav{display:flex;align-items:center;justify-content:space-between;padding:.875rem 2rem;border-bottom:1px solid #0f2744;background:#060b14;position:sticky;top:0;z-index:100}
 .nav-logo{font-size:1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
 .nav-logo span{color:#38bdf8}
 .nav-links{display:flex;gap:6px}
-.nav-link{font-size:.75rem;padding:.4rem .875rem;border-radius:6px;border:1px solid #0f2744;color:#94a3b8;cursor:pointer;transition:all .15s;text-decoration:none}
+.nav-link{font-size:.75rem;padding:.4rem .875rem;border-radius:6px;border:1px solid #0f2744;color:#a6b4c8;transition:all .15s}
 .nav-link:hover{border-color:#38bdf8;color:#38bdf8}
 .nav-live{background:#0f2744;color:#38bdf8;border-color:#38bdf8}
-
-/* ── HERO ── */
 .hero{padding:3.5rem 2rem 2.5rem;max-width:900px;margin:0 auto;text-align:center}
 .hero-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;margin-bottom:1rem}
 .hero h1{font-size:2.25rem;font-weight:700;color:#fff;line-height:1.25;margin-bottom:1rem}
 .hero h1 span{color:#38bdf8}
-.hero p{font-size:.9rem;color:#94a3b8;max-width:560px;margin:0 auto 1.5rem;line-height:1.8}
+.hero p{font-size:.9rem;color:#a6b4c8;max-width:600px;margin:0 auto 1.5rem;line-height:1.8}
 .hero-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:2rem}
 .hbadge{font-size:.7rem;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid}
 .hb-blue{border-color:#1e3a5f;color:#60a5fa;background:#0a1628}
@@ -31,76 +28,65 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:.875re
 .hb-amber{border-color:#78350f;color:#fbbf24;background:#1c0a00}
 .hb-purple{border-color:#4c1d95;color:#a78bfa;background:#1e0a3c}
 .hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:background .15s}
+.btn-primary{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:600;cursor:pointer}
 .btn-primary:hover{background:#2563eb}
-.btn-outline{background:transparent;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;text-decoration:none;display:inline-block}
+.btn-outline{color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:.65rem 1.5rem;font-size:.85rem;font-weight:600;display:inline-block}
 .btn-outline:hover{background:#0f2744}
-
-/* ── STATS BAR ── */
 .stats-bar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #0f2744;border-bottom:1px solid #0f2744;background:#080e1a}
 .stat{padding:1.25rem 1rem;text-align:center;border-right:1px solid #0f2744}
 .stat:last-child{border-right:none}
 .stat-num{font-size:1.75rem;font-weight:700;color:#fff}
 .stat-num span{color:#38bdf8}
-.stat-label{font-size:.68rem;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
-
-/* ── SECTION ── */
+.stat-label{font-size:.68rem;color:#8394ab;text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
 .section{padding:2.5rem 2rem;max-width:1100px;margin:0 auto}
 .section-label{font-size:.68rem;font-weight:600;color:#38bdf8;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
 .section-title{font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:.5rem}
-.section-sub{font-size:.85rem;color:#64748b;margin-bottom:2rem}
-
-/* ── ARCHITECTURE ── */
-.arch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;margin:1.5rem 0;padding:1.5rem;background:#080e1a;border:1px solid #0f2744;border-radius:12px}
+.section-sub{font-size:.85rem;color:#94a3b8;margin-bottom:2rem}
+.arch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:1.5rem 0;padding:1.5rem;background:#080e1a;border:1px solid #0f2744;border-radius:12px}
 .arch-node{background:#0d1520;border:1px solid #1e293b;border-radius:10px;padding:.75rem 1.1rem;text-align:center;min-width:100px}
 .arch-node.highlight{border-color:#1d4ed8;background:#0a1628}
 .arch-icon{font-size:1.25rem;margin-bottom:4px}
-.arch-name{font-size:.72rem;font-weight:600;color:#e2e8f0}
-.arch-desc{font-size:.62rem;color:#475569;margin-top:2px}
-.arch-arrow{color:#1e3a5f;font-size:1.1rem;padding:0 6px;flex-shrink:0}
-
-/* ── PIPELINE ── */
+.arch-name{font-size:.72rem;font-weight:600}
+.arch-desc{font-size:.62rem;color:#8394ab;margin-top:2px}
+.arch-arrow{color:#3b5a85;font-size:1.1rem;padding:0 6px}
 .pipe-step{display:flex;align-items:center;gap:12px;padding:.65rem .875rem;border-radius:8px;border:1px solid #0f2744;background:#080e1a;margin-bottom:6px;transition:all .3s}
 .pipe-step.active{border-color:#1d9e75;background:#011a10}
 .pipe-step.done{border-color:#1e3a5f;background:#060d18}
 .pipe-dot{width:8px;height:8px;border-radius:50%;background:#1e293b;flex-shrink:0;transition:all .3s}
 .pipe-step.active .pipe-dot{background:#34d399;box-shadow:0 0 8px #34d39988}
 .pipe-step.done .pipe-dot{background:#3b82f6}
-.pipe-name{font-size:.8rem;font-weight:600;color:#94a3b8}
+.pipe-name{font-size:.8rem;font-weight:600;color:#a6b4c8}
 .pipe-step.active .pipe-name{color:#34d399}
 .pipe-step.done .pipe-name{color:#60a5fa}
-.pipe-role{font-size:.68rem;color:#334155;margin-left:auto}
-
-/* ── DEMO PANEL ── */
-.demo-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:0;border:1px solid #0f2744;border-radius:12px;overflow:hidden;background:#080e1a}
+.pipe-role{font-size:.68rem;color:#6b7c93;margin-left:auto}
+.demo-wrap{display:grid;grid-template-columns:1fr 1.4fr;border:1px solid #0f2744;border-radius:12px;overflow:hidden;background:#080e1a}
 .demo-left{padding:1.5rem;border-right:1px solid #0f2744}
 .demo-right{padding:1.5rem}
-.panel-title{font-size:.68rem;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.panel-title{font-size:.68rem;font-weight:600;color:#8394ab;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
 .chip{font-size:.7rem;padding:5px 12px;border-radius:20px;border:1px solid #1e3a5f;background:#080e1a;color:#60a5fa;cursor:pointer;transition:all .15s}
+.chip{font-family:inherit}
 .chip:hover,.chip.active-chip{background:#1e3a5f;color:#93c5fd;border-color:#3b82f6}
 .inp-row{display:flex;gap:8px;margin-bottom:.75rem}
-input[type=text],input[type=password]{flex:1;background:#060b14;border:1px solid #0f2744;border-radius:8px;padding:.6rem .875rem;font-size:.8rem;color:#e2e8f0;outline:none;transition:border .15s}
-input[type=text]:focus,input[type=password]:focus{border-color:#1d4ed8}
-.login-row{display:flex;gap:8px;margin-bottom:.75rem}
-.run-btn{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:.6rem 1.1rem;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+input[type=text]{flex:1;min-width:0;background:#060b14;border:1px solid #1e3a5f;border-radius:8px;padding:.6rem .875rem;font-size:.8rem;color:#e2e8f0;outline:none}
+input[type=text]:focus{border-color:#3b82f6}
+.run-btn{background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:.6rem 1.1rem;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .run-btn:hover{background:#2563eb}
-.run-btn:disabled{background:#0f2744;color:#334155;cursor:not-allowed}
-
-/* ── RESULT ── */
+.run-btn:disabled{background:#0f2744;color:#6b7c93;cursor:not-allowed}
 .result-box{border:1px solid #0f2744;border-radius:10px;overflow:hidden}
 .result-head{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:#060b14;border-bottom:1px solid #0f2744;font-size:.7rem}
-.result-head .rtitle{color:#94a3b8;font-weight:600}
+.rtitle{color:#a6b4c8;font-weight:600}
 .s-ok{color:#34d399}.s-err{color:#f87171}.s-warn{color:#fbbf24}
 .result-body{padding:1.1rem;font-size:.8rem;line-height:1.8}
-.result-summary{color:#e2e8f0;font-size:.85rem;font-weight:500;margin-bottom:.875rem}
+.result-summary{font-size:.85rem;font-weight:500;margin-bottom:.875rem}
 .data-row{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:3px}
-.data-label{color:#475569}
-.data-val{color:#e2e8f0;font-weight:500}
+.data-label{color:#8394ab}
+.data-val{font-weight:500}
 .risk-bar-wrap{margin:.75rem 0}
-.risk-bar-top{display:flex;justify-content:space-between;font-size:.72rem;color:#475569;margin-bottom:4px}
+.risk-bar-top{display:flex;justify-content:space-between;font-size:.72rem;color:#8394ab;margin-bottom:4px}
 .risk-bar-bg{height:6px;background:#0f2744;border-radius:3px;overflow:hidden}
 .risk-bar-fill{height:100%;border-radius:3px;transition:width .8s ease}
+.why{font-size:.72rem;color:#a6b4c8;background:#060b14;border-left:2px solid #38bdf8;padding:.4rem .7rem;margin:.5rem 0}
 .flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:.875rem}
 .flag{font-size:.68rem;padding:3px 10px;border-radius:20px;font-weight:500}
 .f-ok{background:#022c22;color:#34d399;border:1px solid #065f46}
@@ -108,149 +94,140 @@ input[type=text]:focus,input[type=password]:focus{border-color:#1d4ed8}
 .f-info{background:#060d18;color:#60a5fa;border:1px solid #1e3a5f}
 .f-red{background:#1a0505;color:#f87171;border:1px solid #7f1d1d}
 .comp-section{margin-top:.875rem;padding:.75rem;background:#060b14;border:1px solid #0f2744;border-radius:8px}
-.comp-title{font-size:.68rem;color:#475569;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
-pre{background:#030609;border:1px solid #0f2744;border-radius:6px;padding:.75rem;font-size:.65rem;color:#475569;overflow-x:auto;margin-top:.875rem;white-space:pre-wrap;max-height:140px;overflow-y:auto}
-.placeholder-msg{color:#334155;font-size:.8rem;font-style:italic;text-align:center;padding:2rem 1rem}
-
-/* ── TECH STACK ── */
+.comp-title{font-size:.68rem;color:#8394ab;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+details.raw{margin-top:.875rem}
+details.raw summary{font-size:.7rem;color:#60a5fa;cursor:pointer}
+.copy{float:right;font-size:.65rem;margin-top:.4rem;background:transparent;color:#60a5fa;border:1px solid #1e3a5f;border-radius:5px;padding:2px 8px;cursor:pointer}
+pre{background:#030609;border:1px solid #0f2744;border-radius:6px;padding:.75rem;font-size:.65rem;color:#94a3b8;overflow-x:auto;margin-top:.4rem;white-space:pre-wrap;max-height:160px;overflow-y:auto}
+.disclaimer{font-size:.66rem;color:#8394ab;margin-top:.75rem}
+.placeholder-msg{color:#8394ab;font-size:.8rem;font-style:italic;text-align:center;padding:2rem 1rem}
 .tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .tech-card{background:#080e1a;border:1px solid #0f2744;border-radius:10px;padding:.875rem 1rem}
 .tech-icon{font-size:1.25rem;margin-bottom:6px}
-.tech-name{font-size:.78rem;font-weight:600;color:#e2e8f0}
-.tech-desc{font-size:.68rem;color:#475569;margin-top:2px}
-
-/* ── FOOTER ── */
-footer{border-top:1px solid #0f2744;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#060b14}
-.footer-name{font-size:.8rem;color:#475569}
+.tech-name{font-size:.78rem;font-weight:600}
+.tech-desc{font-size:.68rem;color:#8394ab;margin-top:2px}
+footer{border-top:1px solid #0f2744;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-name{font-size:.8rem;color:#8394ab}
 .footer-name span{color:#e2e8f0;font-weight:600}
 .footer-links{display:flex;gap:8px}
-.foot-btn{font-size:.75rem;padding:.4rem .875rem;border-radius:6px;border:1px solid #0f2744;color:#60a5fa;background:transparent;cursor:pointer;text-decoration:none;transition:all .15s}
+.foot-btn{font-size:.75rem;padding:.4rem .875rem;border-radius:6px;border:1px solid #0f2744;color:#60a5fa}
 .foot-btn:hover{border-color:#38bdf8;color:#38bdf8}
-
-/* ── MISC ── */
 .spinner{display:inline-block;width:11px;height:11px;border:2px solid #1e293b;border-top-color:#60a5fa;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:5px}
 @keyframes spin{to{transform:rotate(360deg)}}
+.divider{border:none;border-top:1px solid #0f2744}
 @media(max-width:700px){
-  .demo-wrap{grid-template-columns:1fr}
-  .demo-left{border-right:none;border-bottom:1px solid #0f2744}
-  .stats-bar{grid-template-columns:repeat(3,1fr)}
-  .hero h1{font-size:1.5rem}
-  .arch{gap:4px}
+nav{padding:.75rem 1rem}.hero{padding:2.5rem 1rem 2rem}.section{padding:2rem 1rem}footer{padding:1.25rem 1rem}
+.demo-wrap{grid-template-columns:1fr}.demo-left{border-right:none;border-bottom:1px solid #0f2744}
+.stats-bar{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid #0f2744}
+.hero h1{font-size:1.5rem}.arch-arrow{display:none}.arch-node{margin:3px}.nav-live{display:none}
 }
-.divider{border:none;border-top:1px solid #0f2744;margin:0}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">🤖 <span>FinAgent</span> AI</div>
   <div class="nav-links">
-    <a class="nav-link" href="https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence" target="_blank">GitHub ↗</a>
-    <a class="nav-link" href="/docs" target="_blank">Swagger ↗</a>
-    <span class="nav-link nav-live">● Live on Render</span>
+    <a class="nav-link" href="https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="nav-link" href="/docs" target="_blank" rel="noopener">Swagger ↗</a>
+    <span class="nav-link nav-live">Hosted on Render</span>
   </div>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
-  <div class="hero-eyebrow">Fresher Project · Backend + AI Architecture</div>
-  <h1>Enterprise <span>Agent-Based</span><br>Financial Intelligence System</h1>
-  <p>A rule based multi agent backend that analyzes financial risk, market trends and compliance flags for US and Indian stocks. Every agent run passes an MCP gateway that checks permissions and writes an audit log.</p>
+  <div class="hero-eyebrow">Backend + AI Architecture</div>
+  <h1><span>Multi-Agent</span><br>Financial Intelligence System</h1>
+  <p>A rule-based multi-agent backend that analyzes financial risk, market trends and compliance flags for US and Indian stocks. Every agent run passes through a central tool gateway that checks permissions and writes an audit log.</p>
   <div class="hero-badges">
-    <span class="hbadge hb-green">Python 3.11</span>
+    <span class="hbadge hb-green">Python</span>
     <span class="hbadge hb-blue">FastAPI</span>
     <span class="hbadge hb-blue">JWT Auth</span>
-    <span class="hbadge hb-amber">MCP Orchestration</span>
-    <span class="hbadge hb-purple">Multi-Agent AI</span>
+    <span class="hbadge hb-amber">Tool Gateway</span>
+    <span class="hbadge hb-purple">Multi-Agent</span>
     <span class="hbadge hb-green">Docker</span>
-    <span class="hbadge hb-blue">AlphaVantage API</span>
-    <span class="hbadge hb-blue">Yahoo Finance API</span>
+    <span class="hbadge hb-blue">Alpha Vantage</span>
+    <span class="hbadge hb-blue">Yahoo Finance</span>
   </div>
   <div class="hero-btns">
     <button class="btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Try Live Demo ↓</button>
-    <a class="btn-outline" href="https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence" target="_blank">View Source Code</a>
+    <a class="btn-outline" href="https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence" target="_blank" rel="noopener">View Source Code</a>
   </div>
 </div>
 
-<!-- STATS -->
 <div class="stats-bar">
   <div class="stat"><div class="stat-num">4</div><div class="stat-label">API Endpoints</div></div>
-  <div class="stat"><div class="stat-num">3</div><div class="stat-label">AI Agents</div></div>
-  <div class="stat"><div class="stat-num">25<span>+</span></div><div class="stat-label">Stocks Supported</div></div>
-  <div class="stat"><div class="stat-num">60<span> min</span></div><div class="stat-label">JWT Expiry</div></div>
-  <div class="stat"><div class="stat-num">33</div><div class="stat-label">Pytest Tests</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Specialized Agents</div></div>
+  <div class="stat"><div class="stat-num">25</div><div class="stat-label">Assets Supported</div></div>
+  <div class="stat"><div class="stat-num">~300<span> ms</span></div><div class="stat-label">Median Cached Latency</div></div>
+  <div class="stat"><div class="stat-num">40</div><div class="stat-label">Pytest Tests</div></div>
 </div>
 
 <hr class="divider"/>
 
-<!-- ARCHITECTURE -->
 <div class="section">
   <div class="section-label">System Design</div>
   <div class="section-title">Multi-Agent Architecture</div>
-  <div class="section-sub">Every agent run passes the MCP gateway first: it checks permissions and writes an audit log</div>
+  <div class="section-sub">No agent touches a tool directly: the tool gateway validates the call, checks permissions and writes an audit log</div>
   <div class="arch">
     <div class="arch-node"><div class="arch-icon">👤</div><div class="arch-name">User Query</div><div class="arch-desc">Dashboard / API</div></div>
     <div class="arch-arrow">→</div>
     <div class="arch-node highlight"><div class="arch-icon">🔐</div><div class="arch-name">Auth / Limits</div><div class="arch-desc">JWT or demo limit</div></div>
     <div class="arch-arrow">→</div>
-    <div class="arch-node highlight"><div class="arch-icon">🧠</div><div class="arch-name">Orchestrator</div><div class="arch-desc">Routes to agents</div></div>
-    <div class="arch-arrow">→</div>
-    <div class="arch-node highlight"><div class="arch-icon">🛡️</div><div class="arch-name">MCP Server</div><div class="arch-desc">Secure tool gateway</div></div>
+    <div class="arch-node highlight"><div class="arch-icon">🧠</div><div class="arch-name">Orchestrator</div><div class="arch-desc">Routes &amp; builds report</div></div>
     <div class="arch-arrow">→</div>
     <div class="arch-node"><div class="arch-icon">📊</div><div class="arch-name">Agents</div><div class="arch-desc">Risk · Market · Compliance</div></div>
     <div class="arch-arrow">→</div>
-    <div class="arch-node"><div class="arch-icon">📋</div><div class="arch-name">Report</div><div class="arch-desc">Structured output</div></div>
+    <div class="arch-node highlight"><div class="arch-icon">🛡️</div><div class="arch-name">Tool Gateway</div><div class="arch-desc">Validate · Authorize · Log</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node"><div class="arch-icon">📈</div><div class="arch-name">Data Providers</div><div class="arch-desc">Alpha Vantage · Yahoo</div></div>
   </div>
+  <div style="font-size:.72rem;color:#8394ab;text-align:center">Agents call tools only through the gateway. Tool results return to the agents, and the orchestrator combines them into the final report.</div>
 </div>
 
 <hr class="divider"/>
 
-<!-- LIVE DEMO -->
 <div class="section" id="demo">
   <div class="section-label">Live Demo</div>
-  <div class="section-title">Real-Time Financial Analysis</div>
-  <div class="section-sub">Supports 25+ US & Indian stocks with live market data</div>
+  <div class="section-title">Live Financial Analysis</div>
+  <div class="section-sub">25 assets (US stocks, Indian stocks and Bitcoin) with market data from Alpha Vantage and Yahoo Finance</div>
 
   <div class="demo-wrap">
-    <!-- LEFT: Pipeline -->
     <div class="demo-left">
-      <div class="panel-title">Agent Pipeline</div>
-      <div class="pipe-step" id="ps-user"><div class="pipe-dot"></div><div><div class="pipe-name">User query received</div></div><div class="pipe-role">Input</div></div>
-      <div class="pipe-step" id="ps-auth"><div class="pipe-dot"></div><div><div class="pipe-name">Rate limit check</div></div><div class="pipe-role">Security</div></div>
-      <div class="pipe-step" id="ps-orch"><div class="pipe-dot"></div><div><div class="pipe-name">Orchestrator agent</div></div><div class="pipe-role">Routing</div></div>
-      <div class="pipe-step" id="ps-mcp"><div class="pipe-dot"></div><div><div class="pipe-name">MCP server dispatch</div></div><div class="pipe-role">Governance</div></div>
-      <div class="pipe-step" id="ps-risk"><div class="pipe-dot"></div><div><div class="pipe-name">Risk agent</div></div><div class="pipe-role">Analysis</div></div>
-      <div class="pipe-step" id="ps-comp"><div class="pipe-dot"></div><div><div class="pipe-name">Compliance agent</div></div><div class="pipe-role">Regulation</div></div>
-      <div class="pipe-step" id="ps-out"><div class="pipe-dot"></div><div><div class="pipe-name">Structured report</div></div><div class="pipe-role">Output</div></div>
-
+      <div class="panel-title">Agent Pipeline (illustrative)</div><div style="font-size:.68rem;color:#8394ab;margin:-.5rem 0 .75rem">These stages show the system design and are animated on a timer. They are not live execution events.</div>
+      <div class="pipe-step" id="ps-user"><div class="pipe-dot"></div><div class="pipe-name">User query received</div><div class="pipe-role">Input</div></div>
+      <div class="pipe-step" id="ps-auth"><div class="pipe-dot"></div><div class="pipe-name">Rate limit check</div><div class="pipe-role">Security</div></div>
+      <div class="pipe-step" id="ps-orch"><div class="pipe-dot"></div><div class="pipe-name">Orchestrator agent</div><div class="pipe-role">Routing</div></div>
+      <div class="pipe-step" id="ps-risk"><div class="pipe-dot"></div><div class="pipe-name">Risk agent</div><div class="pipe-role">Analysis</div></div>
+      <div class="pipe-step" id="ps-comp"><div class="pipe-dot"></div><div class="pipe-name">Compliance agent</div><div class="pipe-role">Rules</div></div>
+      <div class="pipe-step" id="ps-mcp"><div class="pipe-dot"></div><div class="pipe-name">Tool gateway (validate, log)</div><div class="pipe-role">Governance</div></div>
+      <div class="pipe-step" id="ps-out"><div class="pipe-dot"></div><div class="pipe-name">Structured report</div><div class="pipe-role">Output</div></div>
       <div style="margin-top:1.25rem">
-        <div class="panel-title">Supported Stocks</div>
-        <div style="font-size:.72rem;color:#475569;line-height:2">
-          🇺🇸 Tesla · Apple · NVDA · Microsoft · Amazon · Google · Meta · Netflix<br>
-          🇮🇳 TCS · Infosys · Wipro · Reliance · HDFC · ICICI · Zomato · SBI · HCL · Adani
+        <div class="panel-title">Supported Assets</div>
+        <div style="font-size:.72rem;color:#a6b4c8;line-height:2">
+          🇺🇸 Tesla · Apple · NVDA · Microsoft · Amazon · Google · Meta · Netflix · Bitcoin<br>
+          🇮🇳 TCS · Infosys · Wipro · Reliance · HDFC · ICICI · HCL · Zomato · SBI · Adani · Maruti · Kotak · Bajaj · ONGC · Sun Pharma · Tech Mahindra
         </div>
       </div>
     </div>
 
-    <!-- RIGHT: Query -->
     <div class="demo-right">
       <div class="panel-title">Live API Tester</div>
-      <div style="font-size:.7rem;color:#475569;margin-bottom:.75rem">Public demo, no login needed. Limited to a few requests per minute to protect the free market data APIs. The full API at /docs uses a JWT login.</div>
-      <div class="chips" id="chip-row">
-        <span class="chip" onclick="setQ(this,'Analyze Tesla stock risk')">Tesla risk</span>
-        <span class="chip" onclick="setQ(this,'TCS stock market analysis')">TCS India</span>
-        <span class="chip" onclick="setQ(this,'NVDA compliance check')">NVDA compliance</span>
-        <span class="chip" onclick="setQ(this,'Infosys market volatility')">Infosys</span>
-        <span class="chip" onclick="setQ(this,'Reliance stock risk')">Reliance</span>
-        <span class="chip" onclick="setQ(this,'Apple compliance check')">Apple</span>
+      <div style="font-size:.72rem;color:#a6b4c8;margin-bottom:.5rem">Enter a supported stock or asset to analyze.</div>
+      <div style="font-size:.7rem;color:#8394ab;margin-bottom:.75rem">Public demo, no login required. Protected API endpoints require JWT authentication. The demo is limited to a few requests per minute to protect the free market data APIs.</div>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setQ(this,'Analyze Tesla stock risk')">Tesla risk</button>
+        <button type="button" class="chip" onclick="setQ(this,'TCS stock market analysis')">TCS India</button>
+        <button type="button" class="chip" onclick="setQ(this,'NVDA compliance check')">NVDA compliance</button>
+        <button type="button" class="chip" onclick="setQ(this,'Infosys market volatility')">Infosys</button>
+        <button type="button" class="chip" onclick="setQ(this,'Reliance stock risk')">Reliance</button>
+        <button type="button" class="chip" onclick="setQ(this,'Apple compliance check')">Apple</button>
       </div>
       <div class="inp-row">
-        <input type="text" id="qinput" placeholder="e.g. Analyze TCS stock risk..."/>
+        <input type="text" id="qinput" aria-label="Stock or company query" maxlength="100" placeholder="e.g. Analyze TCS stock risk" onkeydown="if(event.key==='Enter')runQuery()"/>
         <button class="run-btn" id="run-btn" onclick="runQuery()">Analyze</button>
       </div>
       <div id="result-area">
-        <div class="placeholder-msg">🔍 Select a stock above or type any company name to analyze</div>
+        <div class="placeholder-msg">🔍 Enter a supported stock or asset to analyze (see the supported list on the left)</div>
       </div>
     </div>
   </div>
@@ -258,106 +235,90 @@ footer{border-top:1px solid #0f2744;padding:1.5rem 2rem;display:flex;align-items
 
 <hr class="divider"/>
 
-<!-- TECH STACK -->
 <div class="section">
   <div class="section-label">Engineering</div>
   <div class="section-title">Tech Stack</div>
-  <div class="section-sub">Built with production-grade tools and best practices</div>
+  <div class="section-sub">FastAPI backend with JWT auth, a tool gateway and automated tests</div>
   <div class="tech-grid">
-    <div class="tech-card"><div class="tech-icon">⚡</div><div class="tech-name">FastAPI</div><div class="tech-desc">Async REST API framework</div></div>
-    <div class="tech-card"><div class="tech-icon">🔐</div><div class="tech-name">JWT + Auth</div><div class="tech-desc">Secure token-based auth</div></div>
-    <div class="tech-card"><div class="tech-icon">🛡️</div><div class="tech-name">MCP Protocol</div><div class="tech-desc">Secure tool orchestration</div></div>
+    <div class="tech-card"><div class="tech-icon">⚡</div><div class="tech-name">FastAPI</div><div class="tech-desc">REST API framework</div></div>
+    <div class="tech-card"><div class="tech-icon">🔐</div><div class="tech-name">JWT Auth</div><div class="tech-desc">Token-based access</div></div>
+    <div class="tech-card"><div class="tech-icon">🛡️</div><div class="tech-name">Tool Gateway</div><div class="tech-desc">Controlled tool access</div></div>
     <div class="tech-card"><div class="tech-icon">🗄️</div><div class="tech-name">SQLAlchemy</div><div class="tech-desc">ORM + audit logging</div></div>
     <div class="tech-card"><div class="tech-icon">🐳</div><div class="tech-name">Docker</div><div class="tech-desc">Containerized deployment</div></div>
-    <div class="tech-card"><div class="tech-icon">📈</div><div class="tech-name">AlphaVantage</div><div class="tech-desc">US real-time market data</div></div>
+    <div class="tech-card"><div class="tech-icon">📈</div><div class="tech-name">Alpha Vantage</div><div class="tech-desc">US market data</div></div>
     <div class="tech-card"><div class="tech-icon">🇮🇳</div><div class="tech-name">Yahoo Finance</div><div class="tech-desc">Indian NSE/BSE data</div></div>
-    <div class="tech-card"><div class="tech-icon">✅</div><div class="tech-name">Pytest</div><div class="tech-desc">Unit test coverage</div></div>
+    <div class="tech-card"><div class="tech-icon">✅</div><div class="tech-name">Pytest</div><div class="tech-desc">Automated tests</div></div>
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-name">Built by <span>Aditi Nayak</span> · Software Engineer · AI & Backend Systems</div>
+  <div class="footer-name">Built by <span>Aditi Nayak</span> · Software Engineer · AI &amp; Backend Systems<br>Educational demo, not investment advice.</div>
   <div class="footer-links">
-    <a class="foot-btn" href="https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence" target="_blank">GitHub ↗</a>
-    <a class="foot-btn" href="/docs" target="_blank">API Docs ↗</a>
-    <a class="foot-btn" href="https://agent-based-ai-system-for-financial.onrender.com" target="_blank">Live API ↗</a>
+    <a class="foot-btn" href="https://github.com/aditi-nayak-ai/Agent-Based-AI-System-for-Financial-Intelligence" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="foot-btn" href="/docs" target="_blank" rel="noopener">API Docs ↗</a>
+    <a class="foot-btn" href="https://agent-based-ai-system-for-financial.onrender.com" target="_blank" rel="noopener">Live API ↗</a>
   </div>
 </footer>
 
 <script>
 const BASE='https://agent-based-ai-system-for-financial.onrender.com';
-const steps=['ps-user','ps-auth','ps-orch','ps-mcp','ps-risk','ps-comp','ps-out'];
+const steps=['ps-user','ps-auth','ps-orch','ps-risk','ps-comp','ps-mcp','ps-out'];
+const $=id=>document.getElementById(id);
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=v=>{const n=Number(v);return isFinite(n)?n.toFixed(2):esc(v)};
 
-function setQ(el, q){
-  document.getElementById('qinput').value=q;
+function setQ(el,q){
+  $('qinput').value=q;
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active-chip'));
   el.classList.add('active-chip');
 }
-
-function resetSteps(){steps.forEach(s=>{const e=document.getElementById(s);e.classList.remove('active','done');})}
-
+function resetSteps(){steps.forEach(s=>$(s).classList.remove('active','done'))}
+let animRun=0;
 async function animateSteps(){
+  const id=++animRun;
   resetSteps();
   for(let i=0;i<steps.length-1;i++){
-    document.getElementById(steps[i]).classList.add('active');
-    await delay(400);
-    document.getElementById(steps[i]).classList.remove('active');
-    document.getElementById(steps[i]).classList.add('done');
+    if(id!==animRun)return;
+    $(steps[i]).classList.add('active');await delay(250);
+    if(id!==animRun)return;
+    $(steps[i]).classList.replace('active','done');
   }
-  document.getElementById(steps[steps.length-1]).classList.add('active');
+  if(id===animRun)$(steps[steps.length-1]).classList.add('active');
+}
+function finishSteps(ok){
+  animRun++;resetSteps();
+  if(ok)steps.forEach(x=>$(x).classList.add('done'));
+}
+function band(ch){
+  const a=Math.abs(ch);
+  return a<1?[0.20,'below 1%']:a<2?[0.35,'1% to 2%']:a<4?[0.55,'2% to 4%']:a<6?[0.72,'4% to 6%']:[0.88,'6% or more'];
+}
+function copyJSON(btn){
+  navigator.clipboard.writeText($('rawjson').textContent).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500)}).catch(()=>{});
+}
+function box(title,status,cls,body){
+  $('result-area').innerHTML=`<div class="result-box"><div class="result-head"><span class="rtitle">${title}</span><span class="${cls}">${status}</span></div><div class="result-body">${body}</div></div>`;
 }
 
-function delay(ms){return new Promise(r=>setTimeout(r,ms));}
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderResult(raw,query,ok,ms,status){
 
-function renderResult(raw, query, ok){
-  const q=(query||'').toLowerCase();
-  const tickers={tesla:'TSLA',tsla:'TSLA',nvda:'NVDA',nvidia:'NVDA',apple:'AAPL',aapl:'AAPL',microsoft:'MSFT',msft:'MSFT',amazon:'AMZN',amzn:'AMZN',meta:'META',netflix:'NFLX',nflx:'NFLX',bitcoin:'BTC',btc:'BTC',tcs:'TCS',infosys:'INFY',infy:'INFY',wipro:'WIPRO',reliance:'RELIANCE',hdfc:'HDFC',icici:'ICICI',zomato:'ZOMATO',sbi:'SBI',hcl:'HCL',adani:'ADANI'};
-  let ticker='ASSET';
-  for(const k in tickers){if(q.includes(k)){ticker=tickers[k];break;}}
 
   if(!ok){
-    document.getElementById('result-area').innerHTML=`
-      <div class="result-box">
-        <div class="result-head"><span class="rtitle">Error</span><span class="s-err">Failed</span></div>
-        <div class="result-body">
-          <div style="color:#f87171">⚠ ${esc(raw?.error||'Could not reach API')}</div>
-          <div style="color:#334155;font-size:.72rem;margin-top:.5rem">${esc(raw?.hint||'')}</div>
-        </div>
-      </div>`;
+    box('Error',status?`HTTP ${status}`:'Network error','s-err',`<div style="color:#f87171">⚠ ${esc(raw?.error||'Could not reach API')}</div><div style="color:#8394ab;font-size:.72rem;margin-top:.5rem">${esc(raw?.hint||'')}</div>`);
     return;
   }
-
-  if(raw?.result?.error || raw?.error){
-    document.getElementById('result-area').innerHTML=`
-      <div class="result-box">
-        <div class="result-head"><span class="rtitle">Result</span><span class="s-warn">No Match</span></div>
-        <div class="result-body">
-          <div style="color:#fbbf24;margin-bottom:.75rem">⚠ No financial data found for this query.</div>
-          <div style="color:#334155;font-size:.72rem;line-height:2">Try: "Tesla stock risk" · "TCS market analysis" · "Infosys compliance" · "NVDA volatility"</div>
-        </div>
-      </div>`;
+  const tryMsg='<div style="color:#8394ab;font-size:.72rem;line-height:2">Try: "Tesla stock risk" · "TCS market analysis" · "Infosys compliance" · "NVDA volatility"</div>';
+  if(raw?.result?.error||raw?.error){
+    box('Result','No Match','s-warn',`<div style="color:#fbbf24;margin-bottom:.75rem">⚠ No financial data found for this query.</div>${tryMsg}`);
     return;
   }
-
   const details=raw?.result?.details||{};
-  const risk=details.risk||{};
-  const market=details.market||{};
-  const comp=details.compliance||{};
-  const hasRisk=!!risk.risk_score;
-  const hasMarket=!!(market.price||market.symbol);
-  const hasComp=!!comp.entity;
-
-  if(!hasRisk && !hasMarket && !hasComp){
-    document.getElementById('result-area').innerHTML=`
-      <div class="result-box">
-        <div class="result-head"><span class="rtitle">Result · ${ticker}</span><span class="s-warn">No Data</span></div>
-        <div class="result-body">
-          <div style="color:#fbbf24;margin-bottom:.5rem">⚠ No financial data found.</div>
-          <div style="color:#334155;font-size:.72rem;line-height:2">Try: "Tesla stock risk" · "TCS market" · "Reliance compliance"</div>
-        </div>
-      </div>`;
+  const risk=details.risk||{},market=details.market||{},comp=details.compliance||{};
+  const ticker=market.symbol||risk.symbol||comp.entity||'Asset';
+  const rs=risk.risk_score,hasRisk=rs!==null&&rs!==undefined&&rs!==''&&Number.isFinite(Number(rs)),hasMarket=!!(market.price||market.symbol),hasComp=!!comp.entity;
+  if(!hasRisk&&!hasMarket&&!hasComp){
+    box(`Result · ${esc(ticker)}`,'No Data','s-warn',`<div style="color:#fbbf24;margin-bottom:.5rem">⚠ No financial data found.</div>${tryMsg}`);
     return;
   }
 
@@ -366,85 +327,92 @@ function renderResult(raw, query, ok){
   const col=score===null?'#60a5fa':score<35?'#34d399':score<65?'#fbbf24':'#f87171';
   const price=market.price||risk.price;
   const currency=risk.currency||market.currency||'';
-  const isIndia=currency.includes('INR');
-  const priceStr=price?(isIndia?`₹${price}`:`$${price}`):null;
-  const trend=market.trend||null;
+  const cur=String(currency).toUpperCase();
+  const sym=cur.includes('INR')?'₹':cur.includes('USD')?'$':cur?cur+' ':'';
   const change=market.change_percent??risk.change_percent??null;
-  const source=risk.data_source||market.data_source||'Live API';
+  const trend=market.trend||null;
+  const source=String(risk.data_source||market.data_source||'Market data provider').replace(/\s*\(real-?time\)/i,'');
+  const cached=raw?.cached===true;
 
-  document.getElementById('result-area').innerHTML=`
-    <div class="result-box">
-      <div class="result-head">
-        <span class="rtitle">Result · ${ticker} ${isIndia?'🇮🇳':'🇺🇸'}</span>
-        <span class="s-ok">200 OK · Live Data</span>
+  let why='';
+  if(change!==null&&hasRisk){
+    const [s,label]=band(change);
+    if(Math.abs(s-risk.risk_score)<0.005){
+      why=`<div class="why">Daily move of ${change>=0?'+':''}${f2(change)}% falls in the ${label} band, so the rule-based score is ${s.toFixed(2)} (${score}/100).</div>`;
+    }
+  }
+
+  $('result-area').innerHTML=`
+  <div class="result-box">
+    <div class="result-head">
+      <span class="rtitle">Result · ${esc(ticker)}</span>
+      <span class="s-ok">HTTP ${status}</span>
+    </div>
+    <div class="result-body">
+      <div class="result-summary">Automated financial intelligence report</div>
+      ${price||trend||change!==null?`
+      <div style="background:#060b14;border:1px solid #0f2744;border-radius:8px;padding:.75rem;margin-bottom:.875rem">
+        ${price?`<div class="data-row"><span class="data-label">Market Price</span><span class="data-val" style="color:#60a5fa;font-size:.9rem;font-weight:700">${sym}${f2(price)}</span></div>`:''}
+        ${trend?`<div class="data-row"><span class="data-label">Trend</span><span class="data-val">${esc(trend)}</span></div>`:''}
+        ${change!==null?`<div class="data-row"><span class="data-label">Change</span><span class="data-val" style="color:${change>=0?'#34d399':'#f87171'}">${change>=0?'+':''}${f2(change)}%</span></div>`:''}
+        ${market.volume?`<div class="data-row"><span class="data-label">Volume</span><span class="data-val">${Number(market.volume).toLocaleString()}</span></div>`:''}
+        ${market.day_high!=null&&market.day_low!=null?`<div class="data-row"><span class="data-label">Day High / Low</span><span class="data-val">${sym}${f2(market.day_high)} / ${sym}${f2(market.day_low)}</span></div>`:''}
+        <div class="data-row"><span class="data-label">Data Source</span><span class="data-val" style="color:#a6b4c8;font-size:.68rem">${esc(source)}</span></div>
+      </div>`:''}
+      ${score!==null?`
+      <div class="risk-bar-wrap">
+        <div class="risk-bar-top"><span>Risk Score</span><span style="color:${col};font-weight:600">${score}/100 · ${sent}</span></div>
+        <div class="risk-bar-bg"><div class="risk-bar-fill" style="width:${score}%;background:${col}"></div></div>
       </div>
-      <div class="result-body">
-        <div class="result-summary">Automated financial intelligence report</div>
-
-        ${priceStr||trend||change!==null?`
-        <div style="background:#060b14;border:1px solid #0f2744;border-radius:8px;padding:.75rem;margin-bottom:.875rem">
-          ${priceStr?`<div class="data-row"><span class="data-label">Market Price</span><span class="data-val" style="color:#60a5fa;font-size:.9rem;font-weight:700">${priceStr}</span></div>`:''}
-          ${trend?`<div class="data-row"><span class="data-label">Trend</span><span class="data-val">${esc(trend)}</span></div>`:''}
-          ${change!==null?`<div class="data-row"><span class="data-label">Change</span><span class="data-val" style="color:${change>=0?'#34d399':'#f87171'}">${change>=0?'+':''}${change}%</span></div>`:''}
-          ${market.volume?`<div class="data-row"><span class="data-label">Volume</span><span class="data-val">${Number(market.volume).toLocaleString()}</span></div>`:''}
-          ${market.day_high?`<div class="data-row"><span class="data-label">Day High / Low</span><span class="data-val">${isIndia?'₹':'$'}${market.day_high} / ${isIndia?'₹':'$'}${market.day_low}</span></div>`:''}
-          <div class="data-row"><span class="data-label">Data Source</span><span class="data-val" style="color:#475569;font-size:.68rem">${esc(source)}</span></div>
-        </div>`:''}
-
-        ${score!==null?`
-        <div class="risk-bar-wrap">
-          <div class="risk-bar-top"><span>Risk Score</span><span style="color:${col};font-weight:600">${score}/100 · ${sent}</span></div>
-          <div class="risk-bar-bg"><div class="risk-bar-fill" style="width:${score}%;background:${col}"></div></div>
-        </div>
-        ${risk.assessment?`<div style="font-size:.75rem;color:#94a3b8;margin-bottom:.5rem">${esc(risk.assessment)}</div>`:''}
-        ${risk.market?`<div style="font-size:.68rem;color:#334155">Exchange: ${esc(risk.market)}</div>`:''}
-        `:''}
-
-        ${hasComp?`
-        <div class="comp-section">
-          <div class="comp-title">Compliance Analysis · ${esc(comp.entity)}</div>
-          <div class="data-row" style="margin-bottom:.5rem">
-            <span class="data-label">Status</span>
-            <span style="color:${comp.compliance_status==='Clear'?'#34d399':comp.compliance_status==='High Risk'?'#f87171':'#fbbf24'};font-weight:600">${esc(comp.compliance_status)}</span>
-          </div>
-          ${comp.summary?`<div style="font-size:.72rem;color:#64748b;margin-bottom:.5rem">${esc(comp.summary)}</div>`:''}
-          <div class="flags">${(comp.flags||[]).map(f=>`<span class="flag f-warn">⚠ ${esc(f)}</span>`).join('')}</div>
-        </div>`:''}
-
-        <div class="flags" style="margin-top:.875rem">
-          <span class="flag f-ok">✓ Audit logged</span>
-          <span class="flag f-ok">✓ MCP secured</span>
-          <span class="flag f-info">⚡ Public demo</span>
-          ${score!==null&&score>65?'<span class="flag f-red">⚠ High volatility</span>':''}
-        </div>
-
-        <pre>${JSON.stringify(raw,null,2)}</pre>
+      ${why}
+      ${risk.assessment?`<div style="font-size:.75rem;color:#a6b4c8;margin-bottom:.5rem">${esc(risk.assessment)}</div>`:''}
+      ${risk.market?`<div style="font-size:.68rem;color:#8394ab">Exchange: ${esc(risk.market)}</div>`:''}`:''}
+      ${hasComp?`
+      <div class="comp-section">
+        <div class="comp-title">Rule-Based Compliance Flags · ${esc(comp.entity)}</div>
+        <div class="data-row" style="margin-bottom:.5rem"><span class="data-label">Status</span>
+          <span style="color:${comp.compliance_status==='Clear'?'#34d399':comp.compliance_status==='High Risk'?'#f87171':'#fbbf24'};font-weight:600">${esc(comp.compliance_status)}</span></div>
+        ${comp.summary?`<div style="font-size:.72rem;color:#94a3b8;margin-bottom:.5rem">${esc(comp.summary)}</div>`:''}
+        <div class="flags">${(comp.flags||[]).map(f=>`<span class="flag f-warn">⚠ ${esc(f)}</span>`).join('')}</div>
+      </div>`:''}
+      <div class="flags">
+        <span class="flag f-info">${cached?'⚡ Cached':'● Fresh'} · ${ms} ms</span>
+        <span class="flag f-info">Public demo</span>
+        ${score!==null&&score>65?'<span class="flag f-red">⚠ High volatility</span>':''}
       </div>
-    </div>`;
+      <details class="raw"><summary>Raw JSON response</summary>
+        <button class="copy" onclick="copyJSON(this)">Copy</button>
+        <pre id="rawjson">${esc(JSON.stringify(raw,null,2))}</pre>
+      </details>
+      <div class="disclaimer">Educational demo, not investment advice. Compliance flags come from predefined rules; this demo does not provide legal advice or verify compliance with all applicable regulations. Latency includes network time from your device.</div>
+    </div>
+  </div>`;
 }
 
 async function runQuery(){
-  const q=document.getElementById('qinput').value.trim();
-  if(!q){alert('Please enter a query.');return;}
-  const btn=document.getElementById('run-btn');
+  const q=$('qinput').value.trim();
+  if(!q){$('qinput').focus();return;}
+  const btn=$('run-btn');
   btn.disabled=true;
   btn.innerHTML='<span class="spinner"></span>Analyzing...';
-  document.getElementById('result-area').innerHTML=`<div class="placeholder-msg"><span class="spinner"></span>Calling live API on Render...</div>`;
-  const anim=animateSteps();
-  let raw=null,ok=false;
+  $('result-area').innerHTML='<div class="placeholder-msg"><span class="spinner"></span>Calling live API on Render...</div>';
+  animateSteps();
+  let raw=null,ok=false,status=0;
+  const t0=performance.now();
   try{
     const res=await fetch(BASE+'/demo/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
+    status=res.status;
     if(res.ok){raw=await res.json();ok=true;}
-    else if(res.status===429) raw={error:'Too many requests right now',hint:'The demo is rate limited to protect the free data APIs. Wait a minute and try again.'};
+    else if(res.status===429) raw={error:'Rate limit reached',hint:'The public demo is limited to a few requests per minute to protect the free data APIs. Please wait a minute and try again.'};
     else if(res.status===422) raw={error:'Please type a short query (up to 100 characters)',hint:''};
     else raw={error:'API returned '+res.status,hint:''};
   }catch(e){
     raw={error:e.message,hint:(e instanceof TypeError)?'Could not reach the server. The Render free tier may be sleeping, try again in 30 seconds.':''};
   }
-  await anim;
-  renderResult(raw,q,ok);
-  btn.disabled=false;
-  btn.textContent='Analyze';
+  const ms=Math.round(performance.now()-t0);
+  finishSteps(ok&&!raw?.error&&!raw?.result?.error);
+  try{renderResult(raw,q,ok,ms,status);}
+  finally{btn.disabled=false;btn.textContent='Analyze';}
 }
 </script>
 </body>
