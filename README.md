@@ -461,9 +461,7 @@ python -m pytest
 
 The warnings were deprecation warnings from dependencies and did not cause test failures.
 ### Test Execution Evidence
-
-![Pytest results showing 40 passed tests](docs/pytest-results.png)
-
+![Pytest results](https://github.com/user-attachments/assets/YOUR-TEST-SCREENSHOT-ID)
 ### Test Modules
 
 | Test File | Purpose |
