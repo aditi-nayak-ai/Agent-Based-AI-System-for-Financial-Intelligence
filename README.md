@@ -1,4 +1,3 @@
-
 # Agent-Based AI System for Financial Intelligence
 
 A multi-agent financial intelligence backend built with Python and FastAPI. The system coordinates specialized agents to retrieve market data, assess price-movement risk, and evaluate predefined compliance rules.
@@ -44,27 +43,35 @@ The application follows a multi-agent architecture with centralized tool executi
 ```mermaid
 flowchart TD
     A[Client] --> B[FastAPI]
-    B --> C[JWT Authentication]
-    C --> D[Orchestrator]
+    B --> C{Endpoint}
 
-    D --> E[Market Agent]
-    D --> F[Risk Agent]
-    D --> G[Compliance Agent]
+    C -->|Public demo| D[Rate Limiter]
+    D --> E[Demo Analysis]
 
-    E --> H[Tool Gateway]
-    F --> H
+    C -->|Protected API| F[JWT Authentication]
+    F --> G[Authenticated Analysis]
+
+    E --> H[Orchestrator]
     G --> H
 
-    H --> I[Tool Registry]
-    H --> J[Input Validation]
-    H --> K[Agent Authorization]
-    H --> L[Audit Logging]
+    H --> I[Market Agent]
+    H --> J[Risk Agent]
+    H --> K[Compliance Agent]
 
-    I --> M[Market Data Providers]
-    L --> N[SQLAlchemy Database]
+    I --> L[Tool Gateway]
+    J --> L
+    K --> L
 
-    D --> O[Structured Analysis Report]
-    O --> B
+    L --> M[Tool Registry]
+    L --> N[Input Validation]
+    L --> O[Agent Authorization]
+    L --> P[Audit Logging]
+
+    M --> Q[Market Data Providers]
+    P --> R[SQLAlchemy Database]
+
+    H --> S[Structured Analysis Report]
+    S --> B
     B --> A
 ```
 
@@ -83,7 +90,7 @@ flowchart TD
 
 ## Tool Gateway and Security
 
-The central design principle is that agents never access registered tools directly. All tool execution passes through a centralized gateway.
+The central design principle is that agents never access registered tools directly. All registered tool execution passes through a centralized gateway.
 
 ### Gateway Controls
 
@@ -106,8 +113,6 @@ The central design principle is that agents never access registered tools direct
 Unauthorized tool execution raises Python's `PermissionError`. The denied attempt is recorded in the audit log using a `DENIED:<tool_name>` entry before the exception is raised.
 
 Unknown tool names raise `ValueError`.
-
-**Authorization testing:** The current repository lists `tests/test_orchestrator.py` and `tests/test_risk_agent.py`. A dedicated unauthorized-tool-access test should be added to verify gateway permission enforcement independently.
 
 ---
 
@@ -178,9 +183,8 @@ Historical volatility is calculated separately using daily closing-price returns
 | GET | `/docs` | Swagger documentation |
 
 ### Live Dashboard
-<img width="1920" height="932" alt="Screenshot (459)" src="https://github.com/user-attachments/assets/def85570-ceff-45eb-bb36-a005072e1a99" />
 
-![Live dashboard showing Tesla risk analysis](https://github.com/user-attachments/assets/d2a79e8d-a57a-48ed-b143-bbfac9593cd8)
+![Live financial analysis dashboard showing Tesla market data and risk score](docs/dashboard-analysis.png)
 
 ### Public Demo Request
 
@@ -261,36 +265,23 @@ The following is an illustrative response structure. Market values and complianc
   "result": {
     "summary": "Automated financial intelligence report",
     "details": {
-      "market": {
-        "price": 410.65,
-        "trend": "Bearish",
-        "change_percent": -3.32
-      },
-      "risk": {
-        "risk_score": 0.55,
-        "assessment": "Moderate risk"
-      },
-      "compliance": {
-        "entity": "Tesla",
-        "compliance_status": "Attention Required",
-        "flags": []
-      }
+      "market": {},
+      "risk": {},
+      "compliance": {}
     }
   }
 }
 ```
 
+This is a structural example, not a complete live response. Actual fields and values depend on the API response.
+
 ### Supported Instruments
 
-The application contains predefined symbol mappings for US and Indian market instruments.
+The application uses predefined symbol mappings for supported US and Indian market instruments.
 
-**US market:** Tesla, Apple, NVIDIA, Microsoft, Amazon, Google, Meta, Netflix and Bitcoin.
+Supported instruments include selected US equities, Indian equities, Bitcoin, and market indices.
 
-**Indian market:** TCS, Infosys, Wipro, Reliance, HDFC, ICICI, HCL, Zomato, Paytm, SBI, Adani, Maruti, Kotak, Bajaj, ONGC, Sun Pharma and Tech Mahindra.
-
-Additional mappings include Tata Motors, Tata Steel, Axis Bank, Nifty and Sensex.
-
-Actual availability depends on the selected provider, symbol mapping and API limits. Compliance checks have a separate set of predefined entity rules.
+Instrument availability depends on the configured symbol mapping, market-data provider, and API limits. Compliance checks use a separate set of predefined entity rules.
 
 ---
 
@@ -304,27 +295,33 @@ Cached and uncached requests were measured separately. These are observed measur
 
 | Metric | Result |
 |---|---:|
+| Total requests | 100 |
 | Successful requests | 100 / 100 |
 | Success rate | 100% |
+| Cache hits | 99 |
+| Cache misses | 1 |
+| Cache hit rate | 99% |
 | Median latency | 300.53 ms |
 | Average latency | 423.97 ms |
 | P95 latency | 868.84 ms |
-| Cache hit rate | 99% |
 
-![Cached API benchmark output](https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4)
+![Cached API benchmark output](docs/cached-benchmark.png)
 
 ### Uncached Benchmark: 8 Distinct Sequential Queries
 
 | Metric | Result |
 |---|---:|
+| Total requests | 8 |
 | Fresh successful responses | 6 / 8 |
 | HTTP 429 responses | 2 |
+| Success rate | 75% |
 | Cache hits | 0 |
+| Cache misses | 8 |
 | Median latency | 716.32 ms |
 | Average latency | 721.66 ms |
 | P95 latency | 816.37 ms |
 
-![Uncached API benchmark output](https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87)
+![Uncached API benchmark output](docs/uncached-benchmark.png)
 
 The two HTTP 429 responses resulted from the demo's rate limit.
 
@@ -448,26 +445,36 @@ DATABASE_URL=sqlite:///./finance_ai.db
 
 ## Testing
 
-Run the test suite:
+Run the test suite from the project root:
 
 ```bash
 pytest
 ```
 
-Last recorded test result: **40 passed, 2 warnings.**
+### Latest Test Results
 
-Re-run the test suite before publishing a new release and update the result to match the latest execution.
+- **40 tests passed**
+- **0 tests failed**
+- **2 warnings**
+- **Execution time:** 3.18 seconds
+- **Test framework:** pytest
 
-### Current Test Modules
+The warnings were deprecation warnings from dependencies and did not cause test failures.
 
-| Test File | Coverage |
+### Test Modules
+
+| Test File | Purpose |
 |---|---|
-| `tests/test_orchestrator.py` | Agent routing, input sanitization, compliance-only queries and empty-query handling |
-| `tests/test_risk_agent.py` | Risk output validation, empty provider responses, unsupported symbols and high-volatility scoring |
+| `tests/test_demo_endpoint.py` | Demo endpoint tests |
+| `tests/test_governance_and_auth.py` | Governance and authentication tests |
+| `tests/test_historical_volatility.py` | Historical volatility tests |
+| `tests/test_orchestrator.py` | Orchestrator tests |
+| `tests/test_risk_agent.py` | Risk agent tests |
+| `tests/test_us_fallback.py` | US market fallback tests |
 
-Tests use mocked external API responses to avoid depending on live market data services for the covered cases.
+Tests use mocked external API responses where applicable to avoid depending entirely on live market data services.
 
-Gateway-specific authorization tests should be added as a separate test module.
+Re-run the test suite before publishing a new release and update these results to match the latest execution.
 
 ---
 
@@ -485,12 +492,22 @@ Agent-Based-AI-System-for-Financial-Intelligence/
 ├── docker/
 ├── static/
 ├── evals/
+├── benchmarks/
+│   ├── cached_api_benchmark.ps1
+│   └── uncached_api_benchmark.ps1
+├── docs/
+│   ├── cached-benchmark.png
+│   ├── uncached-benchmark.png
+│   ├── dashboard-analysis.png
+│   └── test-results.png
 ├── .github/
 ├── requirements.txt
 ├── pytest.ini
 ├── Procfile
 └── README.md
 ```
+
+The benchmark script filenames and directory structure should match the actual repository contents.
 
 ---
 
@@ -504,13 +521,14 @@ Agent-Based-AI-System-for-Financial-Intelligence/
 - SQLite is used by default; PostgreSQL can be configured through `DATABASE_URL`.
 - Benchmark results are based on sequential requests, not concurrent load testing.
 - The hosted application may experience cold starts.
+- The dashboard's agent pipeline is illustrative and does not represent live execution events.
 - This is a demonstration project, not a financial advisory or trading platform.
 
 ---
 
 ## Future Improvements
 
-- Add dedicated tests for unauthorized MCP tool access and gateway permission enforcement.
+- Add dedicated tests for unauthorized tool access and gateway permission enforcement.
 - Expand automated API and integration testing.
 - Introduce concurrent load testing.
 - Improve market-data provider fallback and failure handling.
