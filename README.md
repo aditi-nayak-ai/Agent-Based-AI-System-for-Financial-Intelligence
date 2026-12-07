@@ -173,7 +173,8 @@ Measured against the deployed API with sequential PowerShell scripts, run from a
 | P95 latency | 868.84 ms |
 | Cache hit rate | 99% |
 
-![Cached benchmark output](docs/cached-benchmark.png)
+![Cached benchmark output](<img width="1920" height="1080" alt="Cached_Api_Benchmark" src="https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4" />
+)
 
 ### Uncached benchmark: 8 distinct sequential queries
 
@@ -186,7 +187,8 @@ Measured against the deployed API with sequential PowerShell scripts, run from a
 | Average latency | 721.66 ms |
 | P95 latency | 816.37 ms |
 
-![Uncached benchmark output](docs/uncached-benchmark.png)
+![Uncached benchmark output](<img width="1920" height="1080" alt="UnCached_Api_Benchmark" src="https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87" />
+)
 
 The two HTTP 429 responses came from the demo's own per-minute rate limit. These small sequential samples show observed latency, cache behavior and request outcomes. They are not a concurrent load test and do not show maximum throughput.
 
