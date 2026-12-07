@@ -6,7 +6,7 @@ An agent-based financial intelligence backend built with Python and FastAPI. Spe
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Tests](https://img.shields.io/badge/pytest-40%20passed-brightgreen)
 ![Hosted on Render](https://img.shields.io/badge/Hosted%20on-Render-46E3B7)
-![License](This project is licensed under the MIT License. See the LICENSE file for details.)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **[Live Dashboard](https://agent-based-ai-system-for-financial.onrender.com/dashboard)** · **[Swagger API Docs](https://agent-based-ai-system-for-financial.onrender.com/docs)** · **[Live API](https://agent-based-ai-system-for-financial.onrender.com)**
 
@@ -269,7 +269,12 @@ Key areas covered: [PLACEHOLDER: list the important tests, for example gateway p
 3. Run `pytest` and confirm it passes
 4. Open a pull request describing the change
 
+## License
+
+This project is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Aditi Nayak.
+
+---
 
 *For educational and technical demonstration purposes only. This project does not provide investment advice or guarantee financial outcomes.*
 
-**Author:** Aditi Nayak · [GitHub](https://github.com/aditi-nayak-ai) · [Portfolio]([PLACEHOLDER])
+**Author:** Aditi Nayak · [GitHub](https://github.com/aditi-nayak-ai) · [Portfolio](https://aditi-nayak-ai.github.io/Portfolio/)
