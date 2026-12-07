@@ -462,7 +462,7 @@ python -m pytest
 The warnings were deprecation warnings from dependencies and did not cause test failures.
 ### Test Execution Evidence
 
-![Pytest results showing 40 passed tests, 2 warnings, and 3.18 seconds](docs/pytest-results.png)
+![Pytest results showing 40 passed tests](docs/pytest-results.png)
 
 ### Test Modules
 
