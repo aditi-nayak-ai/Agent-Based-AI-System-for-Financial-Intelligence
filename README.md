@@ -118,8 +118,7 @@ Historical volatility is calculated separately from daily closing-price returns 
 
 ### Try the live demo
 
-![Live dashboard showing a Tesla risk analysis](<img width="1920" height="1080" alt="Screenshot (450)" src="https://github.com/user-attachments/assets/d2a79e8d-a57a-48ed-b143-bbfac9593cd8" />)
-
+![Live dashboard showing Tesla risk analysis](https://github.com/user-attachments/assets/d2a79e8d-a57a-48ed-b143-bbfac9593cd8)
 ### Call the API
 
 `POST /demo/analyze` is public and rate-limited (no login). Protected endpoints require JWT authentication: [PLACEHOLDER: list protected endpoints and how to obtain a token].
@@ -173,7 +172,7 @@ Measured against the deployed API with sequential PowerShell scripts, run from a
 | P95 latency | 868.84 ms |
 | Cache hit rate | 99% |
 
-![Cached benchmark output](<img width="1920" height="1080" alt="Cached_Api_Benchmark" src="https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4" />)
+![Cached API benchmark output](https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4)
 
 ### Uncached benchmark: 8 distinct sequential queries
 
@@ -186,7 +185,7 @@ Measured against the deployed API with sequential PowerShell scripts, run from a
 | Average latency | 721.66 ms |
 | P95 latency | 816.37 ms |
 
-![Uncached benchmark output](<img width="1920" height="1080" alt="UnCached_Api_Benchmark" src="https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87" />)
+![Uncached API benchmark output](https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87)
 
 The two HTTP 429 responses came from the demo's own per-minute rate limit. These small sequential samples show observed latency, cache behavior and request outcomes. They are not a concurrent load test and do not show maximum throughput.
 
