@@ -6,7 +6,7 @@ An agent-based financial intelligence backend built with Python and FastAPI. Spe
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Tests](https://img.shields.io/badge/pytest-40%20passed-brightgreen)
 ![Hosted on Render](https://img.shields.io/badge/Hosted%20on-Render-46E3B7)
-![License](https://img.shields.io/badge/License-%5BPLACEHOLDER%5D-lightgrey)
+![License](This project is licensed under the MIT License. See the LICENSE file for details.)
 
 **[Live Dashboard](https://agent-based-ai-system-for-financial.onrender.com/dashboard)** · **[Swagger API Docs](https://agent-based-ai-system-for-financial.onrender.com/docs)** · **[Live API](https://agent-based-ai-system-for-financial.onrender.com)**
 
