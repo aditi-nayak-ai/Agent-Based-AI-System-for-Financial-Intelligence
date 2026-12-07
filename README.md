@@ -118,7 +118,7 @@ Historical volatility is calculated separately from daily closing-price returns 
 
 ### Try the live demo
 
-![Live dashboard showing a Tesla risk analysis](docs/dashboard-analysis.png)
+![Live dashboard showing a Tesla risk analysis](<img width="1920" height="1080" alt="Screenshot (450)" src="https://github.com/user-attachments/assets/d2a79e8d-a57a-48ed-b143-bbfac9593cd8" />)
 
 ### Call the API
 
