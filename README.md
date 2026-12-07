@@ -448,7 +448,7 @@ DATABASE_URL=sqlite:///./finance_ai.db
 Run the test suite from the project root:
 
 ```bash
-pytest
+python -m pytest
 ```
 
 ### Latest Test Results
@@ -460,6 +460,9 @@ pytest
 - **Test framework:** pytest
 
 The warnings were deprecation warnings from dependencies and did not cause test failures.
+### Test Execution Evidence
+
+![Pytest results showing 40 passed tests, 2 warnings, and 3.18 seconds](docs/pytest-results.png)
 
 ### Test Modules
 
