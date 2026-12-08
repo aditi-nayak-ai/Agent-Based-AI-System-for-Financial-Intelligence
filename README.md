@@ -293,39 +293,42 @@ Cached and uncached requests were measured separately. These are observed measur
 
 ### Cached Benchmark: 100 Repeated Sequential Requests
 
+### Cached Benchmark: 100 Repeated Sequential Requests
+
 | Metric | Result |
-|---|---:|
+|---|---|
 | Total requests | 100 |
 | Successful requests | 100 / 100 |
 | Success rate | 100% |
 | Cache hits | 99 |
 | Cache misses | 1 |
 | Cache hit rate | 99% |
-| Median latency | 300.53 ms |
-| Average latency | 423.97 ms |
-| P95 latency | 868.84 ms |
+| Median latency | 289.29 ms |
+| Average latency | 325.68 ms |
+| P95 latency | 358.83 ms |
 
 ![Cached API benchmark output](https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4)
 
 ### Uncached Benchmark: 8 Distinct Sequential Queries
 
+### Uncached Benchmark: 8 Distinct Sequential Queries
+
 | Metric | Result |
-|---|---:|
+|---|---|
 | Total requests | 8 |
 | Fresh successful responses | 6 / 8 |
 | HTTP 429 responses | 2 |
-| Success rate | 75% |
+| HTTP success rate | 75% |
 | Cache hits | 0 |
-| Cache misses | 8 |
-| Median latency | 716.32 ms |
-| Average latency | 721.66 ms |
-| P95 latency | 816.37 ms |
+| Median latency | 704.94 ms |
+| Average latency | 856.79 ms |
+| P95 latency | 1211.32 ms |
 
 ![Uncached API benchmark output](https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87)
 
-The two HTTP 429 responses resulted from the demo's rate limit.
+The two HTTP 429 responses came from the demo's per-IP limit of 6 requests per minute: the first six requests succeeded and the last two were rejected. With only six successful samples, P95 equals the slowest response, and two requests (the first and the fourth) were noticeably slower than the rest.
 
-These measurements demonstrate observed response latency and cache behavior. They do not establish concurrent throughput or production capacity.
+These measurements show observed response latency and cache behavior. They do not establish concurrent throughput or production capacity.
 
 ---
 
