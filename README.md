@@ -254,23 +254,52 @@ JWT tokens expire after 60 minutes.
 
 If administrator credentials are not configured, login is disabled.
 
-### Example Response Structure
+### Example API Response
 
-The following is an illustrative response structure. Market values and compliance results vary.
+The following is a sample response from the live demo API. Market prices and risk metrics are time-sensitive and may change with each request.
 
 ```json
 {
   "user": "demo",
-  "cached": false,
+  "cached": true,
   "result": {
     "summary": "Automated financial intelligence report",
     "details": {
-      "market": {},
-      "risk": {},
-      "compliance": {}
+      "market": {
+        "symbol": "TSLA",
+        "price": 368.12,
+        "change_percent": -10.36,
+        "trend": "Bearish",
+        "volume": 73140997,
+        "day_high": 371.6,
+        "day_low": 357.695,
+        "currency": "USD",
+        "exchange": "NASDAQ/NYSE",
+        "data_source": "Yahoo Finance (Real-time)"
+      },
+      "risk": {
+        "instrument": "TSLA",
+        "market": "NASDAQ/NYSE (US)",
+        "price": 368.12,
+        "currency": "USD $",
+        "change_percent": -10.36,
+        "risk_score": 0.88,
+        "volatility": "High",
+        "assessment": "High daily price movement",
+        "risk_score_basis": "absolute_daily_price_change",
+        "historical_volatility": 0.545278,
+        "historical_volatility_percent": 54.53,
+        "historical_volatility_source": "Yahoo Finance",
+        "data_source": "Yahoo Finance"
+      }
     }
   }
 }
+```
+Screenshot
+Is JSON ke neeche apna PowerShell API response screenshot add kar sakti ho:
+![Live API response showing Tesla market data and risk analysis](<img width="1920" height="1080" alt="Screenshot (465)" src="https://github.com/user-attachments/assets/3e199a43-657e-4b61-8ada-2d9c7f71e1b1" />)
+`cached: true` indicates that the response was served from the cache.
 ```
 
 This is a structural example, not a complete live response. Actual fields and values depend on the API response.
