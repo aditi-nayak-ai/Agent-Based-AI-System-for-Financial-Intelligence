@@ -540,9 +540,6 @@ Agent-Based-AI-System-for-Financial-Intelligence/
 ├── Procfile
 └── README.md
 ```
-
-The benchmark script filenames and directory structure should match the actual repository contents.
-
 ---
 
 ## Limitations
