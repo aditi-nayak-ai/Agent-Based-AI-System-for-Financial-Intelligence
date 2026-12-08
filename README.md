@@ -508,8 +508,6 @@ The warnings were deprecation warnings from dependencies and did not cause test 
 
 Tests use mocked external API responses where applicable to avoid depending entirely on live market data services.
 
-Re-run the test suite before publishing a new release and update these results to match the latest execution.
-
 ---
 
 ## Project Structure
