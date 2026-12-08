@@ -302,7 +302,7 @@ Is JSON ke neeche apna PowerShell API response screenshot add kar sakti ho:
 <img width="1920" height="1080" alt="Screenshot (465)" src="https://github.com/user-attachments/assets/e91682d5-3ea7-40cf-83b1-d8890a1d04b0" />
 
 `cached: true`  indicates that the response was served from the cache.
-```
+
 
 This is a structural example, not a complete live response. Actual fields and values depend on the API response.
 
@@ -356,8 +356,6 @@ Cached and uncached requests were measured separately. These are observed measur
 The two HTTP 429 responses came from the demo's per-IP limit of 6 requests per minute: the first six requests succeeded and the last two were rejected. With only six successful samples, P95 equals the slowest response, and two requests (the first and the fourth) were noticeably slower than the rest.
 
 These measurements show observed response latency and cache behavior. They do not establish concurrent throughput or production capacity.
-
----
 
 ## Getting Started
 
