@@ -306,8 +306,7 @@ Screenshot
 
 `cached: true`  indicates that the response was served from the cache.
 
-
-This is a structural example, not a complete live response. Actual fields and values depend on the API response.
+Values are illustrative and change with each request
 
 ### Supported Instruments
 
@@ -345,14 +344,12 @@ Cached and uncached requests were measured separately. These are observed measur
 
 | Metric | Result |
 |---|---|
-| Total requests | 8 |
-| Fresh successful responses | 6 / 8 |
-| HTTP 429 responses | 2 |
-| HTTP success rate | 75% |
+| Distinct queries sent | 8 |
+| Successful responses (n) | 6 |
+| Rate-limited (HTTP 429, per-IP limit of 6/min) | 2 |
 | Cache hits | 0 |
-| Median latency | 704.94 ms |
-| Average latency | 856.79 ms |
-| P95 latency | 1211.32 ms |
+| Median latency (successful only) | recompute over the 6 |
+| Slowest successful response | 1211.32 ms |
 
 ![Uncached API benchmark output](https://github.com/user-attachments/assets/fa272c0a-7efb-4ecd-b2a1-067c1e4eeb87)
 
