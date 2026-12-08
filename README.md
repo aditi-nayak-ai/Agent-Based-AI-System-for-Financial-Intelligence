@@ -360,6 +360,7 @@ The two HTTP 429 responses came from the demo's per-IP limit of 6 requests per m
 
 These measurements show observed response latency and cache behavior. They do not establish concurrent throughput or production capacity.
 
+---
 ## Getting Started
 
 ### Prerequisites
@@ -488,8 +489,9 @@ python -m pytest
 - **Test framework:** pytest
 
 The warnings were deprecation warnings from dependencies and did not cause test failures.
+
 ### Test Execution Evidence
-## Pytest results                                                    
+Pytest results                                                    
 <img width="1920" height="1080" alt="Screenshot (464)" src="https://github.com/user-attachments/assets/39527623-e824-4246-b52c-b54bb81aef2f" />
 
 ### Test Modules
@@ -554,7 +556,6 @@ Agent-Based-AI-System-for-Financial-Intelligence/
 
 ## Future Improvements
 
-- Add dedicated tests for unauthorized tool access and gateway permission enforcement.
 - Expand automated API and integration testing.
 - Introduce concurrent load testing.
 - Improve market-data provider fallback and failure handling.
