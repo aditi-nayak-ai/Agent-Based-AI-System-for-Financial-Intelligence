@@ -299,6 +299,7 @@ The following is a sample response from the live demo API. Market prices and ris
 Screenshot
 Is JSON ke neeche apna PowerShell API response screenshot add kar sakti ho:
 ![Live API response showing Tesla market data and risk analysis](<img width="1920" height="1080" alt="Screenshot (465)" src="https://github.com/user-attachments/assets/3e199a43-657e-4b61-8ada-2d9c7f71e1b1" />)
+
 `cached: true` indicates that the response was served from the cache.
 ```
 
@@ -322,8 +323,6 @@ Cached and uncached requests were measured separately. These are observed measur
 
 ### Cached Benchmark: 100 Repeated Sequential Requests
 
-### Cached Benchmark: 100 Repeated Sequential Requests
-
 | Metric | Result |
 |---|---|
 | Total requests | 100 |
@@ -337,8 +336,6 @@ Cached and uncached requests were measured separately. These are observed measur
 | P95 latency | 358.83 ms |
 
 ![Cached API benchmark output](https://github.com/user-attachments/assets/e8f16472-773a-4b46-bd6a-c1331556e2f4)
-
-### Uncached Benchmark: 8 Distinct Sequential Queries
 
 ### Uncached Benchmark: 8 Distinct Sequential Queries
 
