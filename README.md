@@ -432,9 +432,6 @@ The repository includes Docker and Docker Compose configuration.
 ```bash
 docker-compose -f docker/docker-compose.yml up --build
 ```
-
-Check the Compose configuration for expected environment variables and service settings before running it.
-
 ---
 
 ## Configuration
