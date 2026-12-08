@@ -300,7 +300,7 @@ The following is a sample response from the live demo API. Market prices and ris
 }
 ```
 Screenshot
-Is JSON ke neeche apna PowerShell API response screenshot add kar sakti ho:
+
 ### Live API response showing Tesla market data and risk analysis
 <img width="1920" height="1080" alt="Screenshot (465)" src="https://github.com/user-attachments/assets/e91682d5-3ea7-40cf-83b1-d8890a1d04b0" />
 
