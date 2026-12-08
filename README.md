@@ -341,7 +341,7 @@ These measurements show observed response latency and cache behavior. They do no
 - Internet connection for external market data providers.
 - Docker (optional).
 
-The Docker image uses Python 3.11. The Render deployment runtime should be checked separately against its current build configuration.
+The Docker image uses Python 3.11. The Render deployment currently builds with Python 3.13.4 (Render's default).
 
 ### Installation
 
