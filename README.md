@@ -298,8 +298,7 @@ The following is a sample response from the live demo API. Market prices and ris
 ```
 Screenshot
 Is JSON ke neeche apna PowerShell API response screenshot add kar sakti ho:
-![Live API response showing Tesla market data and risk analysis](<img width="1920" height="1080" alt="Screenshot (465)" src="https://github.com/user-attachments/assets/3e199a43-657e-4b61-8ada-2d9c7f71e1b1" />)
-
+![Live API response showing Tesla market data and risk analysis](<img width="1920" height="1080" alt="Screenshot (465)" src="https://github.com/user-attachments/assets/690aa252-cfa7-441c-abbe-8946f35ae4d8" />)
 `cached: true` indicates that the response was served from the cache.
 ```
 
