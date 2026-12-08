@@ -278,7 +278,7 @@ The following is a sample response from the live demo API. Market prices and ris
         "day_low": 357.695,
         "currency": "USD",
         "exchange": "NASDAQ/NYSE",
-        "data_source": "Yahoo Finance (Real-time)"
+        "data_source": "Yahoo Finance"
       },
       "risk": {
         "instrument": "TSLA",
