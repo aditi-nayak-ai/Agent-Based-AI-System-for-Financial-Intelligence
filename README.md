@@ -185,7 +185,8 @@ Historical volatility is calculated separately using daily closing-price returns
 
 ### Live Dashboard
 
-<img width="1920" height="932" alt="alt="Financial intelligence dashboard displaying market analysis and risk information"" src="https://github.com/user-attachments/assets/def85570-ceff-45eb-bb36-a005072e1a99" />
+<img width="1920" height="932" alt="Screenshot (459)" src="https://github.com/user-attachments/assets/e9ed0742-2372-435c-ad7f-64572dbd62fb" />
+
 <img width="1920" height="1080" alt="Screenshot (460)" src="https://github.com/user-attachments/assets/b47824ad-e309-4faa-91aa-47e9eb4e5cd8" />
 
 ### Public Demo Request
