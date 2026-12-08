@@ -91,6 +91,7 @@ flowchart TD
 ## Tool Gateway and Security
 
 The central design principle is that agents never access registered tools directly. All registered tool execution passes through a centralized gateway.
+The MCP tool gateway is implemented in the `mcp_server/` directory and provides the controlled interface through which agents access permitted tools.
 
 ### Gateway Controls
 
